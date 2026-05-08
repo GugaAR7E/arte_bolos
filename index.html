@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes dos Bolos - Bolos Artesanais Deliciosos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-birthday-cake"></i>
+                Artes dos Bolos
+            </a>
+            <nav class="nav-menu">
+                <a href="#home">Início</a>
+                <a href="#bolos">Nossos Bolos</a>
+                <a href="#sabores">Sabores</a>
+                <a href="#pedido">Fazer Pedido</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Artes dos Bolos</h1>
+            <p class="hero-subtitle">Bolos artesanais feitos com amor e ingredientes de primeira qualidade</p>
+            <div class="hero-search">
+                <select id="locationSelect">
+                    <option value="">Selecione seu bairro</option>
+                    <option value="maria-sampaio">Maria Sampaio</option>
+                    <option value="capao-redondo">Capão Redondo</option>
+                    <option value="parque-arariba">Parque Arariba</option>
+                    <option value="itapecerica">Itapecerica da Serra</option>
+                    <option value="embu">Embu das Artes</option>
+                </select>
+                <button class="cta-button" onclick="selectLocation()">
+                    <i class="fas fa-search"></i> Encontrar Bolos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques Section -->
+    <section class="destaques">
+        <div class="container">
+            <h2 class="section-title">Destaques da Semana</h2>
+            <div class="destaques-grid">
+                <div class="destaque-card">
+                    <div class="destaque-image">
+                        <i class="fas fa-birthday-cake destaque-icon"></i>
+                    </div>
+                    <h3>Bolo Brigadeiro Tradicional</h3>
+                    <p>Clássico que nunca sai de moda</p>
+                    <div class="price">R$ 89,90</div>
+                </div>
+                <div class="destaque-card popular">
+                    <div class="destaque-image">
+                        <i class="fas fa-heart destaque-icon"></i>
+                    </div>
+                    <h3>Bolo de Chocolate</h3>
+                    <p>O mais pedido da casa!</p>
+                    <div class="price popular-price">R$ 79,90</div>
+                </div>
+                <div class="destaque-card">
+                    <div class="destaque-image">
+                        <i class="fas fa-lemon destaque-icon"></i>
+                    </div>
+                    <h3>Bolo de Limão</h3>
+                    <p>Leve e refrescante</p>
+                    <div class="price">R$ 85,90</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bolos Section -->
+    <section id="bolos" class="bolos-section">
+        <div class="container">
+            <h2 class="section-title">Nossos Bolos</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="normal">Normais</button>
+                <button class="filter-btn" data-filter="recheado">Recheados</button>
+                <button class="filter-btn" data-filter="decorado">Decorado</button>
+                <button class="filter-btn" data-filter="especial">Especial</button>
+            </div>
+            <div class="bolos-grid" id="bolosGrid">
+                <!-- Bolos carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pedido Section -->
+    <section id="pedido" class="pedido-section">
+        <div class="container">
+            <h2 class="section-title">Fazer Pedido</h2>
+            <div class="pedido-content">
+                <div class="pedido-form">
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label>Seu Bairro *</label>
+                            <select id="orderLocation" required>
+                                <option value="">Selecione o bairro</option>
+                                <option value="maria-sampaio">Maria Sampaio</option>
+                                <option value="capao-redondo">Capão Redondo</option>
+                                <option value="parque-arariba">Parque Arariba</option>
+                                <option value="itapecerica">Itapecerica da Serra</option>
+                                <option value="embu">Embu das Artes</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nome Completo *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefone/WhatsApp *</label>
+                                <input type="tel" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bolo Escolhido</label>
+                                <input type="text" id="selectedCake" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantidade</label>
+                                <select id="quantity">
+                                    <option value="1">1 unidade</option>
+                                    <option value="2">2 unidades</option>
+                                    <option value="3">3 unidades</option>
+                                    <option value="5">5 unidades (Promo!)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Observações</label>
+                            <textarea rows="4" placeholder="Recado no bolo, nome da pessoa, etc..."></textarea>
+                        </div>
+                        <div class="total-section">
+                            <div class="total-price">Total: <span id="totalAmount">R$ 0,00</span></div>
+                            <button type="submit" class="cta-button full-width">
+                                <i class="fas fa-whatsapp"></i> Fazer Pedido pelo WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Carrinho</h3>
+                <button class="close-modal" onclick="closeCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <div>Total: <span id="cartTotal">R$ 0,00</span></div>
+                <button class="cta-button" onclick="goToOrder()">Ir para Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
